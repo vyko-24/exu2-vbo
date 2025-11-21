@@ -1,0 +1,37 @@
+# Aquí se configuran los contenedores
+services:
+    
+  frontend:
+    image: calculator:v1.0.1
+    build:
+      context: ./calculator
+      args:
+        API_HOST: localhost
+        API_PORT: 8081
+        API_BASE: /exu2-vbo
+    container_name: calculator
+    ports:
+      - "3000:80"
+    networks:
+      - exu2-vbo-net
+        
+  backend:
+    image: operations:v1.0.1
+    build:
+      context: ./operations
+    container_name: operations
+    environment:   
+      SERVER_PORT: 8080
+    ports:
+      - "8081:8080"
+    networks:
+      - exu2-vbo-net  
+    depends_on:
+      - frontend
+
+# Aquí se configuran las redes donde se comunican los contenedores
+# docker network create --driver bridge exu2-vbo-net
+networks:
+  exu2-vbo-net:
+    external: true
+
